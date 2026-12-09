@@ -407,6 +407,5 @@ npm run lint       # Linter TypeScript
 ## Contacto
 
 **Mrabeh Fathi Boussayff**  
-[mrabehfathiprofesional@gmail.com](mailto:mrabehfathiprofesional@gmail.com)  
-[linkedin.com/in/mrabehfathi](https://linkedin.com/in/mrabehfathi)  
-Madrid / Leganés, España
+[LinkedIn](https://www.linkedin.com/in/mrabehfathi)  
+Madrid, España
