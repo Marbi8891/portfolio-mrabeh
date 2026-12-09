@@ -95,7 +95,7 @@ export default function ContactForm() {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : 'No se ha podido enviar la solicitud. Inténtalo de nuevo o escríbeme por email.'
+          : 'No se ha podido enviar la solicitud. Inténtalo de nuevo o contacta conmigo por LinkedIn.'
       )
     }
   }
@@ -243,10 +243,12 @@ export default function ContactForm() {
             <div>
               <p>{errorMessage}</p>
               <a
-                href="mailto:mrabehfathiprofesional@gmail.com"
+                href="https://www.linkedin.com/in/mrabehfathi"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block mt-1 text-accent hover:underline"
               >
-                Escribir por email
+                Contactar por LinkedIn
               </a>
             </div>
           </div>
@@ -259,9 +261,9 @@ export default function ContactForm() {
       </button>
 
       <p className="text-xs text-text-muted text-center leading-relaxed">
-        Tus datos se utilizan únicamente para responder a esta solicitud. También puedes escribir directamente a{' '}
-        <a href="mailto:mrabehfathiprofesional@gmail.com" className="text-accent hover:underline">
-          mrabehfathiprofesional@gmail.com
+        Tus datos se utilizan únicamente para responder a esta solicitud. Si prefieres otro canal, puedes contactar conmigo por{' '}
+        <a href="https://www.linkedin.com/in/mrabehfathi" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+          LinkedIn
         </a>.
       </p>
     </form>
