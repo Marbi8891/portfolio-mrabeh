@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Shield, Linkedin, Github, Mail, MapPin, ExternalLink } from 'lucide-react'
+import { Shield, Linkedin, Github, MapPin, ExternalLink } from 'lucide-react'
 
 const footerLinks = {
   nav: [
@@ -32,16 +32,9 @@ export default function Footer() {
             </div>
             <p className="text-text-dim text-sm leading-relaxed mb-4 max-w-xs">
               Perfil híbrido en desarrollo web, ciberseguridad, automatización e inteligencia artificial.
-              Madrid / Leganés, España.
+              Madrid, España.
             </p>
             <div className="flex flex-col gap-2 text-sm text-text-muted">
-              <a
-                href="mailto:mrabehfathiprofesional@gmail.com"
-                className="flex items-center gap-2 hover:text-accent transition-colors"
-              >
-                <Mail size={14} />
-                mrabehfathiprofesional@gmail.com
-              </a>
               <a
                 href="https://linkedin.com/in/mrabehfathi"
                 target="_blank"
@@ -62,7 +55,7 @@ export default function Footer() {
               </a>
               <span className="flex items-center gap-2">
                 <MapPin size={14} />
-                Madrid / Leganés, España
+                Madrid, España
               </span>
             </div>
           </div>
