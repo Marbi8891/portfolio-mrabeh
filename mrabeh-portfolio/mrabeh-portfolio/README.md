@@ -34,7 +34,7 @@
 | Hosting | **Cloudflare Pages** (gratis) |
 | CDN | Cloudflare Global Network (300+ PoPs) |
 | SSL | Automático (Let's Encrypt via Cloudflare) |
-| Formulario | mailto (sin backend externo) |
+| Formulario | API serverless + Resend |
 
 ---
 
@@ -234,16 +234,13 @@ se configuran en Cloudflare Pages → tu proyecto → **Settings** → **Environ
 
 ## Formulario de contacto
 
-`src/components/ContactForm.tsx` no depende de ningún servicio externo: al enviar, abre el cliente
-de correo del visitante (`mailto:`) con el mensaje ya redactado a partir de los campos del
-formulario. Funciona sin configuración adicional.
+El formulario envía los datos mediante `POST` a `/api/contact`. La función serverless
+`api/contact.ts` valida los campos y envía la solicitud mediante Resend.
 
-Si en el futuro se quiere un backend real (para no depender de que el visitante tenga un cliente
-de correo configurado), la opción más simple es [Formspree](https://formspree.io): crear un
-formulario allí, y sustituir el `mailto:` de `handleSubmit` por un `fetch` a
-`https://formspree.io/f/<tu_id>` con el mismo `formData`.
-
----
+Configura `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` como variables
+de entorno privadas en el proveedor de despliegue. No incluyas direcciones personales ni claves
+reales en el código o en `.env.example`. Si falta `CONTACT_TO_EMAIL`, el endpoint devuelve
+un error controlado y no utiliza una dirección incrustada como alternativa.
 
 ## SEO y rendimiento
 
