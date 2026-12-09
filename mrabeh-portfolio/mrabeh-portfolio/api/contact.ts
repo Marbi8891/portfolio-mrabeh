@@ -107,12 +107,15 @@ export default async function handler(request: Request): Promise<Response> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     return json(
-      { error: 'El formulario está temporalmente fuera de servicio. Escríbeme por email.' },
+      { error: 'El formulario está temporalmente fuera de servicio. Contacta conmigo por LinkedIn.' },
       503
     )
   }
 
-  const to = process.env.CONTACT_TO_EMAIL || 'mrabehfathiprofesional@gmail.com'
+  const to = process.env.CONTACT_TO_EMAIL
+  if (!to) {
+    return json({ error: 'El formulario está temporalmente fuera de servicio. Contacta conmigo por LinkedIn.' }, 503)
+  }
   const from = process.env.CONTACT_FROM_EMAIL || 'Mrabeh Fathi <onboarding@resend.dev>'
 
   const safe = {
@@ -182,7 +185,7 @@ export default async function handler(request: Request): Promise<Response> {
   if (!resendResponse.ok) {
     console.error('Resend contact error', resendResponse.status, await resendResponse.text())
     return json(
-      { error: 'No se ha podido enviar la solicitud. Inténtalo de nuevo o escríbeme por email.' },
+      { error: 'No se ha podido enviar la solicitud. Inténtalo de nuevo o contacta conmigo por LinkedIn.' },
       502
     )
   }
