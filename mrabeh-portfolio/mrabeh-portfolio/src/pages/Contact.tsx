@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Clock, Linkedin, Mail, MapPin } from 'lucide-react'
+import { Clock, Linkedin, MapPin } from 'lucide-react'
 import ContactForm from '@/components/ContactForm'
 import SectionTitle from '@/components/SectionTitle'
 import Seo from '@/components/Seo'
@@ -43,17 +43,10 @@ export default function Contact() {
             <div className="space-y-5 mb-6">
               {[
                 {
-                  icon: Mail,
-                  label: 'Email',
-                  value: 'mrabehfathiprofesional@gmail.com',
-                  href: 'mailto:mrabehfathiprofesional@gmail.com',
-                  color: '#00d4ff',
-                },
-                {
                   icon: Linkedin,
                   label: 'LinkedIn',
                   value: 'linkedin.com/in/mrabehfathi',
-                  href: 'https://linkedin.com/in/mrabehfathi',
+                  href: 'https://www.linkedin.com/in/mrabehfathi',
                   color: '#7c3aed',
                 },
                 {
